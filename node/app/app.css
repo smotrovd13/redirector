@@ -1,0 +1,100 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Parkinsans:wght@700&display=swap');
+
+@plugin '@tailwindcss/typography';
+@import 'tailwindcss';
+@import '@nuxt/ui';
+
+html, body {
+  @apply bg-black;
+}
+
+html, body, #app {
+  @apply w-full h-full;
+  @apply overscroll-none;
+}
+
+input[type="password"] {
+  font-family: Verdana, sans-serif;
+}
+
+@theme {
+  --font-sans: 'Inter', sans-serif;
+  --font-parkinsans: 'Parkinsans', sans-serif;
+}
+
+/* ////////////// */
+#app {
+  @apply bg-center;
+  @apply bg-no-repeat;
+  @apply bg-size-[40px];
+
+  @media (width > 40rem) {
+    @apply bg-zinc-50;
+    @apply bg-[url('/spinner/light.svg')];
+  };
+  
+  @media (width <= 40rem) {
+    @apply bg-[url('/spinner/dark.svg')];
+  };
+}
+
+@media (width > 40rem) and (width <= 64rem) {
+  #app {
+    @apply bg-none;
+    @apply bg-black;
+    @apply [&_>_div]:hidden;
+  }
+
+  #app::after {
+    @apply flex flex-1;
+    @apply w-full h-full;
+    @apply text-base text-white;
+    @apply items-center justify-center;
+
+    content: 'Приложение доступно с DESKTOP & PHONE';
+  }
+}
+
+/* ////////////// */
+
+.page {
+  @apply gap-3 p-3;
+  @apply w-full h-full;
+  @apply flex flex-col flex-1;
+}
+
+.prose {
+  @apply max-w-none;
+  @apply text-[0.95rem];
+
+  & h2 {
+    @apply mb-2;
+
+    &:not(:first-of-type) {
+      @apply mt-8;
+    }
+  }
+
+  & pre {
+    @apply bg-zinc-50 rounded-xl;
+    @apply text-[var(--ui-text-toned)];
+  }
+}
+
+.header {
+  @apply flex flex-col flex-nowrap;
+  @apply justify-start items-center;
+
+  .title {
+    @apply font-bold text-3xl;
+    @apply font-parkinsans tracking-[4px];
+    @apply text-[var(--ui-text-highlighted)];
+  }
+
+  .sub-title {
+    @apply text-sm font-medium;
+    @apply text-[var(--ui-text-muted)];
+  }
+}
+/* ////////////// */

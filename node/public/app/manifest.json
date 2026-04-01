@@ -1,0 +1,16 @@
+{
+  "name": "REDIRECTOR",
+  "display": "standalone",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "./app.png",
+      "sizes": "512x512",
+      "purpose": "maskable"
+    }
+  ],
+  "lang": "ru",
+  "start_url": "/",
+  "theme_color": "#000000", 
+  "background_color": "#000000"
+}

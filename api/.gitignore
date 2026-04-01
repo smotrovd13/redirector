@@ -1,0 +1,8 @@
+db/
+.dev/
+.vscode/
+__pycache__/
+
+*.sh
+*.env
+.DS_Store
